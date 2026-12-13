@@ -165,7 +165,7 @@
 	name = "bat tongue"
 	desc = "A long, thin tongue that might belong to a bat. Not the wooden kind."
 
-	liked_foodtypes = FRUIT | BUGS // likes eating fruit and bugs, does not mind raw or gore
+	liked_foodtypes = FRUIT | BUGS | GORE // likes eating fruit bugs and viscera, does not mind raw
 	disliked_foodtypes = GROSS | CLOTH | VEGETABLES | JUNKFOOD | FRIED
 	organ_traits = list(TRAIT_DRINKS_BLOOD)
 

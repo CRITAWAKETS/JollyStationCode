@@ -524,3 +524,22 @@ One part starfruit juice, one part creme de menthe, one part vodka.
 </body>
 </html>
 "}
+
+/datum/reagent/consumable/nectar
+	name = "Flower Nectar"
+	description = "Tastes like a hull breach in your mouth."
+	color = COLOR_PALE_GREEN_GRAY
+	taste_description = "a hint of fruity sweetness"
+	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
+	nutriment_factor = /datum/reagent/consumable/sugar::nutriment_factor
+
+/datum/reagent/consumable/chili_soda
+	name = "Chili Soda"
+	description = "Chili soda, filled with crispy chili bits."
+	color = COLOR_MAROON
+	taste_description = "chili crisp soda"
+	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
+
+/datum/reagent/consumable/chili_soda/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, times_fired)
+	. = ..()
+	affected_mob.adjust_body_temperature(WARM_DRINK * REM * seconds_per_tick, max_temp = CELCIUS_TO_KELVIN(39 CELCIUS))
